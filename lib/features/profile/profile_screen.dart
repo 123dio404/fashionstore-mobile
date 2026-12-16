@@ -5,6 +5,7 @@ import '../../core/state/app_scope.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/auth/data/models/auth_models.dart';
+import '../engagement/engagement_hub_screen.dart';
 import '../../shared/kit/buttons.dart';
 import '../../shared/kit/cart_widgets.dart';
 import '../../shared/kit/chips.dart';
@@ -217,6 +218,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             _menuItem(Icons.inventory_2_outlined, 'Mis compras',
                 'Historial de pedidos', () => s.openOverlay(OverlayScreen.purchases)),
+            _menuItem(Icons.card_giftcard, 'Tarjetas de regalo (CU-23)',
+                'Gift Cards digitales y saldo', () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const EngagementHubScreen(initialTab: 0)),
+              );
+            }),
+            _menuItem(Icons.favorite_outline, 'Mis favoritos y alertas (CU-24)',
+                'Lista de deseos y aviso de stock', () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const EngagementHubScreen(initialTab: 1)),
+              );
+            }),
+            _menuItem(Icons.stars_outlined, 'Puntos y cupones (CU-25)',
+                'Club Bronce/Plata/Oro y descuentos', () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const EngagementHubScreen(initialTab: 2)),
+              );
+            }),
             _menuItem(Icons.notifications_outlined, 'Notificaciones',
                 'Avisos de compra y transacciones', () => s.openOverlay(OverlayScreen.notifications)),
             _menuItem(Icons.tune, 'Preferencias',
